@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapstash/routes/app_routes.dart';
 import 'package:snapstash/theme/app_theme.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -18,23 +19,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     OnboardingPage(
       title: 'Welcome to SnapStash',
       description:
-          'Organize and manage your photos like never before. Keep your memories safe and easily accessible.',
-      icon: Icons.photo_library,
-      color: AppColors.darkRed,
+          'Cant get enough storage??? Set your stuff on cloud storage with your API key.',
+      image: 'assets/images/first.svg', // Use correct asset path
     ),
     OnboardingPage(
-      title: 'Smart Organization',
+      title: 'Easy Organization',
       description:
-          'Automatically categorize your photos with AI-powered features. Find what you\'re looking for instantly.',
-      icon: Icons.smart_toy,
-      color: AppColors.veryDarkRed,
+          'Categorize your photos in different folders. Find what you\'re looking for instantly.',
+      image: 'assets/images/second.svg',
     ),
     OnboardingPage(
       title: 'Secure & Private',
       description:
-          'Your photos are stored securely with end-to-end encryption. Your privacy is our top priority.',
-      icon: Icons.security,
-      color: AppColors.darkRed,
+          'Your stuff is secured . Neither your key nor your images are accessable by SnapStash.',
+      image: 'assets/images/third.svg',
     ),
   ];
 
@@ -71,83 +69,88 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            // Skip button
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (_currentPage < _pages.length - 1)
-                    TextButton(
-                      onPressed: _skipOnboarding,
-                      child: const Text(
-                        'Skip',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: AppColors.darkRed,
+        child: Container(
+          color: AppColors.black,
+          child: Column(
+            children: [
+              // Skip button
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    if (_currentPage < _pages.length - 1)
+                      TextButton(
+                        onPressed: _skipOnboarding,
+                        child: const Text(
+                          'Skip',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: AppColors.white,
+                          ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            ),
-
-            // Page content
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentPage = index;
-                  });
-                },
-                itemCount: _pages.length,
-                itemBuilder: (context, index) {
-                  return _buildPage(_pages[index]);
-                },
-              ),
-            ),
-
-            // Page indicators
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  _pages.length,
-                  (index) => _buildPageIndicator(index),
+                  ],
                 ),
               ),
-            ),
 
-            // Next/Get Started button
-            Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: _nextPage,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.darkRed,
-                    foregroundColor: AppColors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
+              // Page content
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  onPageChanged: (index) {
+                    setState(() {
+                      _currentPage = index;
+                    });
+                  },
+                  itemCount: _pages.length,
+                  itemBuilder: (context, index) {
+                    return _buildPage(_pages[index]);
+                  },
+                ),
+              ),
+
+              // Page indicators
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    _pages.length,
+                    (index) => _buildPageIndicator(index),
                   ),
                 ),
               ),
-            ),
-          ],
+
+              // Next/Get Started button
+              Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: _nextPage,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.white,
+                      foregroundColor: AppColors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      _currentPage == _pages.length - 1
+                          ? 'Get Started'
+                          : 'Next',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -160,24 +163,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Icon
-          Container(
-            width: 120,
-            height: 120,
-            decoration: BoxDecoration(
-              color: AppColors.lightPink.withOpacity(0.3),
-              shape: BoxShape.circle,
+           Center(
+              child: 
+              SvgPicture.asset(
+                page.image,
+                width: 200,
+                height: 200,
+              ),
             ),
-            child: Icon(page.icon, size: 60, color: page.color),
-          ),
-          const SizedBox(height: 48),
 
-          // Title
+          SizedBox(height: 48),
+
           Text(
             page.title,
             style: const TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
-              color: AppColors.black,
+              color: AppColors.white,
             ),
             textAlign: TextAlign.center,
           ),
@@ -188,7 +190,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             page.description,
             style: const TextStyle(
               fontSize: 16,
-              color: AppColors.black,
+              color: AppColors.white,
               height: 1.5,
             ),
             textAlign: TextAlign.center,
@@ -204,7 +206,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       width: _currentPage == index ? 12 : 8,
       height: 8,
       decoration: BoxDecoration(
-        color: _currentPage == index ? AppColors.darkRed : AppColors.lightPink,
+        color: _currentPage == index ? AppColors.white : AppColors.lightPink,
         borderRadius: BorderRadius.circular(4),
       ),
     );
@@ -214,13 +216,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class OnboardingPage {
   final String title;
   final String description;
-  final IconData icon;
-  final Color color;
-
+  final String image;
+  
   OnboardingPage({
     required this.title,
     required this.description,
-    required this.icon,
-    required this.color,
+    required this.image,
   });
 }
